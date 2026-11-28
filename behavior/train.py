@@ -411,15 +411,9 @@ def collect_metadata(data_path: Path) -> dict:
     int_source_cols = [col for col in REQUIRED_ID_SOURCE_COLS if col != "pid"]
     max_sql_parts = []
     for col in int_source_cols:
-        if USE_DIN and False:
-            hist_col = HIST_COLS[col]
-            max_sql_parts.append(
-                f"\n                greatest(\n                    coalesce(max(try_cast({col} AS BIGINT)), -1),\n                    coalesce(max(list_max({hist_col})), -1)\n                ) AS {col}_max\n                ".strip()
-            )
-        else:
-            max_sql_parts.append(
-                f"coalesce(max(try_cast({col} AS BIGINT)), -1) AS {col}_max"
-            )
+        max_sql_parts.append(
+            f"coalesce(max(try_cast({col} AS BIGINT)), -1) AS {col}_max"
+        )
     max_sql = ",\n                ".join(max_sql_parts)
     stats_sql_parts = [max_sql] if max_sql else []
     if USE_DIN:
@@ -838,12 +832,7 @@ class BatchIterator:
                 }
                 labels = labels.index_select(0, order)
             full_batch_count = row_count // batch_size
-            batch_order = (
-                torch.randperm(full_batch_count).tolist()
-                if shuffle and False
-                else range(full_batch_count)
-            )
-            for batch_idx in batch_order:
+            for batch_idx in range(full_batch_count):
                 start = int(batch_idx) * batch_size
                 end = start + batch_size
                 batch_x = {
@@ -1365,12 +1354,6 @@ class CTRModel(nn.Module):
             x_cross = cross_layer(x0, x_cross)
         x_deep = self.deep_net(x_cross)
         return self.output_fc(x_deep).squeeze(-1)
-        x_deep = self.deep_net(x0)
-        fusion_input = torch.cat([x_cross, x_deep], dim=1)
-        if self.fusion_fc is None:
-            return self.output_fc(fusion_input).squeeze(-1)
-        fusion_hidden = self.dropout(torch.relu(self.fusion_fc(fusion_input)))
-        return self.output_fc(fusion_hidden).squeeze(-1)
 
     def pool_interest(
         self, score: torch.Tensor | None, value: torch.Tensor, mask: torch.Tensor
@@ -1989,7 +1972,7 @@ def main() -> None:
     step_validation_enabled = VALIDATE_EVERY_STEPS > 0
     validation_check_count = max(start_epoch - 1, 0) if step_validation_enabled else 0
     stale_validation_checks = 0
-    global_step = (start_epoch - 1) * train_step_limit
+    global_step = (start_epoch - 1) * (train_step_limit or 0)
 
     def run_step_validation(
         epoch: int,

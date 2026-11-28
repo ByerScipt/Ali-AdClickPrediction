@@ -94,32 +94,35 @@ def build_static_sample(static_sample_path: Path, temp_dir: Path) -> None:
                 EXTRACT(HOUR FROM {shifted_ts_sql})::INTEGER AS hour,
                 ((EXTRACT(ISODOW FROM {shifted_ts_sql})::INTEGER + 6) % 7) AS weekday,
                 CAST({shifted_ts_sql} AS DATE) AS date,
-                row_number() OVER (
+                count(*) OVER (
                     PARTITION BY s.adgroup_id
-                    ORDER BY s.time_stamp::BIGINT, s.sample_id
-                ) - 1 AS ad_hist_imp,
+                    ORDER BY s.time_stamp::BIGINT
+                    RANGE BETWEEN UNBOUNDED PRECEDING AND 1 PRECEDING
+                ) AS ad_hist_imp,
                 coalesce(sum(s.clk::INTEGER) OVER (
                     PARTITION BY s.adgroup_id
-                    ORDER BY s.time_stamp::BIGINT, s.sample_id
-                    ROWS BETWEEN UNBOUNDED PRECEDING AND 1 PRECEDING
+                    ORDER BY s.time_stamp::BIGINT
+                    RANGE BETWEEN UNBOUNDED PRECEDING AND 1 PRECEDING
                 ), 0) AS ad_hist_clk,
-                row_number() OVER (
+                count(*) OVER (
                     PARTITION BY s.user
-                    ORDER BY s.time_stamp::BIGINT, s.sample_id
-                ) - 1 AS user_hist_imp,
+                    ORDER BY s.time_stamp::BIGINT
+                    RANGE BETWEEN UNBOUNDED PRECEDING AND 1 PRECEDING
+                ) AS user_hist_imp,
                 coalesce(sum(s.clk::INTEGER) OVER (
                     PARTITION BY s.user
-                    ORDER BY s.time_stamp::BIGINT, s.sample_id
-                    ROWS BETWEEN UNBOUNDED PRECEDING AND 1 PRECEDING
+                    ORDER BY s.time_stamp::BIGINT
+                    RANGE BETWEEN UNBOUNDED PRECEDING AND 1 PRECEDING
                 ), 0) AS user_hist_clk,
-                row_number() OVER (
+                count(*) OVER (
                     PARTITION BY s.user, coalesce(a.cate_id::INTEGER, -1)
-                    ORDER BY s.time_stamp::BIGINT, s.sample_id
-                ) - 1 AS user_cate_hist_imp,
+                    ORDER BY s.time_stamp::BIGINT
+                    RANGE BETWEEN UNBOUNDED PRECEDING AND 1 PRECEDING
+                ) AS user_cate_hist_imp,
                 coalesce(sum(s.clk::INTEGER) OVER (
                     PARTITION BY s.user, coalesce(a.cate_id::INTEGER, -1)
-                    ORDER BY s.time_stamp::BIGINT, s.sample_id
-                    ROWS BETWEEN UNBOUNDED PRECEDING AND 1 PRECEDING
+                    ORDER BY s.time_stamp::BIGINT
+                    RANGE BETWEEN UNBOUNDED PRECEDING AND 1 PRECEDING
                 ), 0) AS user_cate_hist_clk,
                 concat(
                     coalesce(u.final_gender_code::INTEGER, -1)::VARCHAR,

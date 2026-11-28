@@ -1,18 +1,20 @@
+from pathlib import Path
 import pandas as pd
 import pyarrow.parquet as pq
 from collections import defaultdict
 from bisect import bisect_left
 
-file_path = "../data/raw_data/"
-ad_path = "ad_feature.csv"
-sample_path = "raw_sample.csv"
-behavior_path = "../data/processed_data/behavior_log.parquet"
+ROOT_DIR = Path(__file__).resolve().parent.parent
+raw_dir = ROOT_DIR / "data" / "raw_data"
+ad_path = raw_dir / "ad_feature.csv"
+sample_path = raw_dir / "raw_sample.csv"
+behavior_path = ROOT_DIR / "data" / "processed_data" / "behavior_log.parquet"
 
-sample = pd.read_csv(file_path+sample_path,nrows=100000)
+sample = pd.read_csv(sample_path, nrows=100000)
 sample = sample[['user','time_stamp','adgroup_id']]
 print(f"曝光样本用户去重数{sample['user'].nunique()}")
 
-ad = pd.read_csv(file_path+ad_path)
+ad = pd.read_csv(ad_path)
 ad = ad[['cate_id','brand','adgroup_id']]
 
 sample = sample.merge(ad,on='adgroup_id',how='left')
@@ -54,6 +56,8 @@ for batch in pf.iter_batches(batch_size=100000,columns=['user','time_stamp','bta
     for key,value in chunk_btag.items():
         btag_cnt[key] += value
           
+for times in hist_times.values():
+    times.sort()
 hist_len_list = []
 matched_expo = 0
 for _,row in sample_small.iterrows():

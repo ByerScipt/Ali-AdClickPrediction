@@ -1,13 +1,15 @@
+from pathlib import Path
 import pandas as pd
 
-file_path = "/home/byer/AliCCP/data/raw_data/"
-ad_path = "ad_feature.csv"
-sample_path = "raw_sample.csv"
-user_path = "user_profile.csv"
+ROOT_DIR = Path(__file__).resolve().parent.parent
+file_path = ROOT_DIR / "data" / "raw_data"
+ad_path = file_path / "ad_feature.csv"
+sample_path = file_path / "raw_sample.csv"
+user_path = file_path / "user_profile.csv"
 
 # 阅读raw_sample的结构
 print("---------------raw_sample-------------------")
-sample = pd.read_csv(file_path+sample_path,nrows=100000)
+sample = pd.read_csv(sample_path, nrows=100000)
 print(sample.shape)
 print(sample.columns)
 print(sample.dtypes)
@@ -21,7 +23,7 @@ print(f"广告ID去重数：{sample['adgroup_id'].nunique()}")
 print(f"资源位PID去重数：{sample['pid'].nunique()}")
 
 print(sample.groupby('pid')['clk'].agg(['count','mean']))
-time_stamp = pd.to_datetime(sample["time_stamp"],unit='s')
+time_stamp = pd.to_datetime(sample["time_stamp"], unit="s", utc=True).dt.tz_convert("Asia/Shanghai")
 sample['date'] = time_stamp.dt.date
 print("\n时间统计：")
 print(f"最小值{time_stamp.min()}")
@@ -32,7 +34,7 @@ print(sample.groupby('date')['clk'].agg(['count','mean']))
 
 # 阅读ad_feature
 print("\n\n---------------ad_feature-------------------")
-ad = pd.read_csv(file_path+ad_path)
+ad = pd.read_csv(ad_path)
 print(ad.columns)
 print(ad.dtypes)
 print(ad.head(n=5))
@@ -44,7 +46,7 @@ print(f"广告数：{len(ad['adgroup_id'])}；去重数：{ad['adgroup_id'].nuni
 
 # 阅读user_profile
 print("\n\n---------------user_profile-------------------")
-usr = pd.read_csv(file_path+user_path)
+usr = pd.read_csv(user_path)
 usr.columns = usr.columns.str.strip()
 print(usr.columns)
 print(usr.dtypes)

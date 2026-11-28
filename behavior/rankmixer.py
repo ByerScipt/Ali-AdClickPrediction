@@ -44,8 +44,9 @@ class PerTokenFFN(nn.Module):
         self.bias1 = nn.Parameter(torch.zeros(token_count, hidden_dim))
         self.weight2 = nn.Parameter(torch.empty(token_count, hidden_dim, model_dim))
         self.bias2 = nn.Parameter(torch.zeros(token_count, model_dim))
-        nn.init.xavier_uniform_(self.weight1)
-        nn.init.xavier_uniform_(self.weight2)
+        for token_index in range(token_count):
+            nn.init.xavier_uniform_(self.weight1[token_index])
+            nn.init.xavier_uniform_(self.weight2[token_index])
 
     def forward(self, x: torch.Tensor) -> torch.Tensor:
         if x.ndim != 3 or x.size(1) != self.token_count or x.size(2) != self.model_dim:
