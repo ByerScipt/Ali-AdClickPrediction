@@ -4,14 +4,9 @@ CTR prediction on the Alibaba display advertising dataset (Tianchi 56), with **2
 
 ## Models
 
-```mermaid
-flowchart LR
-  T["Tabular User / Ad / Context Feats"] --> H["16 Semantic Feature Heads"]
-  B["Shared GPU Memmap BehaviorStore (Latest 1,024 Events)"] --> CA["Cross-Attention (Strict behavior_time < exposure_time)"]
-  H --> QM["QueryMixer (Head Mixing + Per-Head SwiGLU)"]
-  QM --> CA
-  CA --> OF["Output Fusion (2x MixFormer Blocks) -> Task MLP -> CTR Logit"]
-```
+<p align="center">
+  <img src="assets/architecture.svg" alt="MixFormer CTR Architecture and GPU BehaviorStore" width="100%">
+</p>
 
 - **LightGBM** uses user, ad, and context features with historical click and behavior aggregates.
 - **DCNv2** uses two stacked low-rank cross layers followed by a deep MLP over tabular features. **DCNv2 + DIN** adds target-conditioned attention over user history.
