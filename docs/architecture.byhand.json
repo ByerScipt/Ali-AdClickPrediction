@@ -93,8 +93,7 @@
           "to": "ns_cat",
           "kind": "data"
         }
-      ],
-      "detail": "ns_semantic"
+      ]
     },
     "sem_sparse": {
       "label": "Sparse",
@@ -121,8 +120,7 @@
           "to": "sp_adp",
           "kind": "data"
         }
-      ],
-      "detail": "ns_semantic"
+      ]
     },
     "sp_emb": {
       "label": "8 Groups",
@@ -132,8 +130,7 @@
       "source": {
         "file": "Ali-adclickprediction/behavior/rankmixer.py",
         "line": 120
-      },
-      "detail": "ns_semantic"
+      }
     },
     "sp_adp": {
       "label": "Linear",
@@ -143,8 +140,7 @@
       "source": {
         "file": "Ali-adclickprediction/behavior/train.py",
         "line": 1077
-      },
-      "detail": "ns_semantic"
+      }
     },
     "sem_dense": {
       "label": "Dense",
@@ -171,8 +167,7 @@
           "to": "dn_adp",
           "kind": "data"
         }
-      ],
-      "detail": "ns_semantic"
+      ]
     },
     "dn_norm": {
       "label": "Z-Score",
@@ -182,8 +177,7 @@
       "source": {
         "file": "Ali-adclickprediction/DataEng/prepare.py",
         "line": 1
-      },
-      "detail": "ns_semantic"
+      }
     },
     "dn_adp": {
       "label": "Linear",
@@ -193,8 +187,7 @@
       "source": {
         "file": "Ali-adclickprediction/behavior/train.py",
         "line": 1077
-      },
-      "detail": "ns_semantic"
+      }
     },
     "ns_cat": {
       "label": "cat",
@@ -203,8 +196,7 @@
       "source": {
         "file": "Ali-adclickprediction/behavior/mixformer.py",
         "line": 290
-      },
-      "detail": "ns_assembly"
+      }
     },
     "beh_store": {
       "label": "BehaviorStore",
@@ -239,8 +231,7 @@
           "to": "seq_proj",
           "kind": "data"
         }
-      ],
-      "detail": "behavior_store"
+      ]
     },
     "ev_store": {
       "label": "Memmap Slice",
@@ -250,8 +241,7 @@
       "source": {
         "file": "Ali-adclickprediction/behavior/train.py",
         "line": 571
-      },
-      "detail": "behavior_store"
+      }
     },
     "ev_emb": {
       "label": "Event Emb",
@@ -261,8 +251,7 @@
       "source": {
         "file": "Ali-adclickprediction/behavior/train.py",
         "line": 961
-      },
-      "detail": "behavior_store"
+      }
     },
     "seq_proj": {
       "label": "Seq Linear",
@@ -272,8 +261,7 @@
       "source": {
         "file": "Ali-adclickprediction/behavior/mixformer.py",
         "line": 258
-      },
-      "detail": "behavior_store"
+      }
     },
     "ns_proj": {
       "label": "NS Proj",
@@ -318,8 +306,7 @@
           "to": "out_fuse",
           "kind": "data"
         }
-      ],
-      "detail": "mixformer_block"
+      ]
     },
     "q_mixer": {
       "label": "QueryMixer",
@@ -389,8 +376,7 @@
           "kind": "skip",
           "side": "left"
         }
-      ],
-      "detail": "query_mixer"
+      ]
     },
     "qm_rms1": {
       "label": "RMS",
@@ -399,8 +385,7 @@
       "source": {
         "file": "Ali-adclickprediction/behavior/mixformer.py",
         "line": 11
-      },
-      "detail": "query_mixer"
+      }
     },
     "head_mix": {
       "label": "HeadMixing",
@@ -410,8 +395,7 @@
       "source": {
         "file": "Ali-adclickprediction/behavior/mixformer.py",
         "line": 68
-      },
-      "detail": "query_mixer"
+      }
     },
     "qm_add1": {
       "label": "+",
@@ -420,8 +404,7 @@
       "source": {
         "file": "Ali-adclickprediction/behavior/mixformer.py",
         "line": 102
-      },
-      "detail": "query_mixer"
+      }
     },
     "qm_rms2": {
       "label": "RMS",
@@ -430,8 +413,7 @@
       "source": {
         "file": "Ali-adclickprediction/behavior/mixformer.py",
         "line": 96
-      },
-      "detail": "query_mixer"
+      }
     },
     "qm_swiglu": {
       "label": "PerHeadSwiGLU",
@@ -441,8 +423,7 @@
       "source": {
         "file": "Ali-adclickprediction/behavior/mixformer.py",
         "line": 41
-      },
-      "detail": "query_mixer"
+      }
     },
     "qm_add2": {
       "label": "+",
@@ -451,8 +432,7 @@
       "source": {
         "file": "Ali-adclickprediction/behavior/mixformer.py",
         "line": 103
-      },
-      "detail": "query_mixer"
+      }
     },
     "seq_ca": {
       "label": "CrossAttn",
@@ -519,8 +499,7 @@
           "to": "ca_add",
           "kind": "data"
         }
-      ],
-      "detail": "cross_attention"
+      ]
     },
     "ca_sffn": {
       "label": "Seq SwiGLU",
@@ -530,8 +509,7 @@
       "source": {
         "file": "Ali-adclickprediction/behavior/mixformer.py",
         "line": 28
-      },
-      "detail": "cross_attention"
+      }
     },
     "ca_kv": {
       "label": "Per-Head K, V",
@@ -541,8 +519,7 @@
       "source": {
         "file": "Ali-adclickprediction/behavior/mixformer.py",
         "line": 122
-      },
-      "detail": "cross_attention"
+      }
     },
     "ca_dot": {
       "label": "QK / sqrt(64)",
@@ -552,8 +529,7 @@
       "source": {
         "file": "Ali-adclickprediction/behavior/mixformer.py",
         "line": 147
-      },
-      "detail": "cross_attention"
+      }
     },
     "ca_mask": {
       "label": "Mask",
@@ -563,8 +539,7 @@
       "source": {
         "file": "Ali-adclickprediction/behavior/mixformer.py",
         "line": 149
-      },
-      "detail": "cross_attention"
+      }
     },
     "ca_sm": {
       "label": "Softmax",
@@ -573,8 +548,7 @@
       "source": {
         "file": "Ali-adclickprediction/behavior/mixformer.py",
         "line": 150
-      },
-      "detail": "cross_attention"
+      }
     },
     "ca_agg": {
       "label": "Attn @ V",
@@ -584,8 +558,7 @@
       "source": {
         "file": "Ali-adclickprediction/behavior/mixformer.py",
         "line": 156
-      },
-      "detail": "cross_attention"
+      }
     },
     "ca_add": {
       "label": "+",
@@ -594,8 +567,7 @@
       "source": {
         "file": "Ali-adclickprediction/behavior/mixformer.py",
         "line": 157
-      },
-      "detail": "cross_attention"
+      }
     },
     "out_fuse": {
       "label": "OutputFusion",
@@ -635,8 +607,7 @@
           "kind": "skip",
           "side": "right"
         }
-      ],
-      "detail": "output_fusion"
+      ]
     },
     "of_rms": {
       "label": "RMS",
@@ -645,8 +616,7 @@
       "source": {
         "file": "Ali-adclickprediction/behavior/mixformer.py",
         "line": 165
-      },
-      "detail": "output_fusion"
+      }
     },
     "of_swiglu": {
       "label": "PerHeadSwiGLU",
@@ -656,8 +626,7 @@
       "source": {
         "file": "Ali-adclickprediction/behavior/mixformer.py",
         "line": 166
-      },
-      "detail": "output_fusion"
+      }
     },
     "of_add": {
       "label": "+",
@@ -666,8 +635,7 @@
       "source": {
         "file": "Ali-adclickprediction/behavior/mixformer.py",
         "line": 169
-      },
-      "detail": "output_fusion"
+      }
     },
     "final_rms": {
       "label": "RMS",
@@ -700,6 +668,254 @@
   },
   "code": [
     {
+      "text": "class RMSNorm(nn.Module):",
+      "nodeIds": [
+        "qm_rms1",
+        "qm_rms2",
+        "of_rms",
+        "final_rms"
+      ],
+      "jump": {
+        "file": "Ali-adclickprediction/behavior/mixformer.py",
+        "line": 11
+      }
+    },
+    {
+      "text": "    def forward(self, x):",
+      "nodeIds": [
+        "qm_rms1",
+        "final_rms"
+      ]
+    },
+    {
+      "text": "        x_fp32 = x.float()",
+      "nodeIds": [
+        "qm_rms1"
+      ]
+    },
+    {
+      "text": "        inv_rms = torch.rsqrt(x_fp32.square().mean(-1, keepdim=True) + self.eps)",
+      "nodeIds": [
+        "qm_rms1"
+      ]
+    },
+    {
+      "text": "        return (x_fp32 * inv_rms * self.weight).to(x.dtype)",
+      "nodeIds": [
+        "qm_rms1"
+      ]
+    },
+    {
+      "text": "",
+      "nodeIds": []
+    },
+    {
+      "text": "class QueryMixer(nn.Module):",
+      "nodeIds": [
+        "q_mixer"
+      ],
+      "jump": {
+        "file": "Ali-adclickprediction/behavior/mixformer.py",
+        "line": 84
+      }
+    },
+    {
+      "text": "    def forward(self, x):",
+      "nodeIds": [
+        "q_mixer"
+      ]
+    },
+    {
+      "text": "        # x: (B, H, D) = (1024, 16, 64)",
+      "nodeIds": [
+        "q_mixer"
+      ]
+    },
+    {
+      "text": "        h = self.norm_before_mix(x)",
+      "nodeIds": [
+        "qm_rms1"
+      ]
+    },
+    {
+      "text": "        mixed = h.reshape(B, 16, 16, 4).transpose(1, 2).reshape(B, 16, 64) + x",
+      "nodeIds": [
+        "head_mix",
+        "qm_add1"
+      ],
+      "jump": {
+        "file": "Ali-adclickprediction/behavior/mixformer.py",
+        "line": 68
+      }
+    },
+    {
+      "text": "        return self.ffn(self.norm_before_ffn(mixed)) + mixed      # PerHeadSwiGLU",
+      "nodeIds": [
+        "qm_rms2",
+        "qm_swiglu",
+        "qm_add2"
+      ],
+      "jump": {
+        "file": "Ali-adclickprediction/behavior/mixformer.py",
+        "line": 41
+      }
+    },
+    {
+      "text": "",
+      "nodeIds": []
+    },
+    {
+      "text": "class CrossAttention(nn.Module):",
+      "nodeIds": [
+        "seq_ca"
+      ],
+      "jump": {
+        "file": "Ali-adclickprediction/behavior/mixformer.py",
+        "line": 106
+      }
+    },
+    {
+      "text": "    def forward(self, query, sequence, mask):",
+      "nodeIds": [
+        "seq_ca"
+      ]
+    },
+    {
+      "text": "        # query: (B, 16, 64), sequence: (B, L=1024, 1024)",
+      "nodeIds": [
+        "seq_ca"
+      ]
+    },
+    {
+      "text": "        seq = self.sequence_ffn(self.sequence_norm(sequence)) + sequence",
+      "nodeIds": [
+        "ca_sffn"
+      ],
+      "jump": {
+        "file": "Ali-adclickprediction/behavior/mixformer.py",
+        "line": 28
+      }
+    },
+    {
+      "text": "        seq = seq.reshape(B, L, 16, 64)",
+      "nodeIds": [
+        "ca_kv"
+      ]
+    },
+    {
+      "text": "        key = torch.einsum('btnd,nde->btne', seq, self.key)       # (B, L, 16, 64)",
+      "nodeIds": [
+        "ca_kv"
+      ]
+    },
+    {
+      "text": "        val = torch.einsum('btnd,nde->btne', seq, self.value)     # (B, L, 16, 64)",
+      "nodeIds": [
+        "ca_kv"
+      ]
+    },
+    {
+      "text": "        score = (torch.einsum('bnd,btnd->bnt', query, key).float()) / 8.0",
+      "nodeIds": [
+        "ca_dot"
+      ]
+    },
+    {
+      "text": "        score = score.masked_fill(~mask.unsqueeze(1), -1e9)",
+      "nodeIds": [
+        "ca_mask"
+      ]
+    },
+    {
+      "text": "        w = F.softmax(score, dim=-1) * mask.unsqueeze(1)",
+      "nodeIds": [
+        "ca_sm"
+      ]
+    },
+    {
+      "text": "        w = w / w.sum(dim=-1, keepdim=True).clamp_min(eps)",
+      "nodeIds": [
+        "ca_sm"
+      ]
+    },
+    {
+      "text": "        return torch.einsum('bnt,btnd->bnd', w, val) + query      # (B, 16, 64)",
+      "nodeIds": [
+        "ca_agg",
+        "ca_add"
+      ]
+    },
+    {
+      "text": "",
+      "nodeIds": []
+    },
+    {
+      "text": "class OutputFusion(nn.Module):",
+      "nodeIds": [
+        "out_fuse"
+      ],
+      "jump": {
+        "file": "Ali-adclickprediction/behavior/mixformer.py",
+        "line": 160
+      }
+    },
+    {
+      "text": "    def forward(self, x):",
+      "nodeIds": [
+        "out_fuse"
+      ]
+    },
+    {
+      "text": "        return self.ffn(self.norm(x)) + x                         # (B, 16, 64)",
+      "nodeIds": [
+        "of_rms",
+        "of_swiglu",
+        "of_add"
+      ]
+    },
+    {
+      "text": "",
+      "nodeIds": []
+    },
+    {
+      "text": "class MixFormerBlock(nn.Module):",
+      "nodeIds": [
+        "mf_block"
+      ],
+      "jump": {
+        "file": "Ali-adclickprediction/behavior/mixformer.py",
+        "line": 172
+      }
+    },
+    {
+      "text": "    def forward(self, x, sequence, mask):",
+      "nodeIds": [
+        "mf_block"
+      ]
+    },
+    {
+      "text": "        q = self.query_mixer(x)                                   # (B, 16, 64)",
+      "nodeIds": [
+        "q_mixer"
+      ]
+    },
+    {
+      "text": "        attended = self.cross_attention(q, sequence, mask)        # (B, 16, 64)",
+      "nodeIds": [
+        "seq_ca"
+      ]
+    },
+    {
+      "text": "        return self.output_fusion(attended)                       # (B, 16, 64)",
+      "nodeIds": [
+        "out_fuse"
+      ]
+    },
+    {
+      "text": "",
+      "nodeIds": []
+    },
+    {
       "text": "class MixFormerCTRBackbone(nn.Module):",
       "nodeIds": [],
       "jump": {
@@ -708,58 +924,48 @@
       }
     },
     {
-      "text": "    def forward(self, batch_x: dict[str, torch.Tensor]):",
-      "nodeIds": [
-        "mf_block"
-      ]
+      "text": "    def forward(self, sparse_feats, dense_feats, batch_ids):",
+      "nodeIds": []
     },
     {
-      "text": "        sp_tok = [adm(cat(sparse_embs[idx])) for adm, idx in zip(self.sparse_adapters, self.sparse_idx)]",
+      "text": "        sp_tok = self.sparse_adapters(sparse_feats)               # (B, 8, 16)",
       "nodeIds": [
         "sem_sparse",
         "sp_emb",
         "sp_adp"
       ],
       "jump": {
-        "file": "Ali-adclickprediction/behavior/train.py",
-        "line": 1288
+        "file": "Ali-adclickprediction/behavior/rankmixer.py",
+        "line": 120
       }
     },
     {
-      "text": "        dn_tok = [adm(dense[:, idx]) for adm, idx in zip(self.dense_adapters, self.dense_idx)]",
+      "text": "        dn_tok = self.dense_adapters(zscore(dense_feats))         # (B, 8, 16)",
       "nodeIds": [
         "sem_dense",
         "dn_norm",
         "dn_adp"
       ],
       "jump": {
-        "file": "Ali-adclickprediction/behavior/train.py",
-        "line": 1295
+        "file": "Ali-adclickprediction/behavior/rankmixer.py",
+        "line": 130
       }
     },
     {
-      "text": "        ns_tok = torch.stack(sp_tok + dn_tok, dim=1)  # (B, 16, 16)",
+      "text": "        ns_tok = torch.cat([sp_tok, dn_tok], dim=1)               # (B, 16, 16)",
       "nodeIds": [
         "ns_tok",
         "ns_cat"
-      ],
-      "jump": {
-        "file": "Ali-adclickprediction/behavior/train.py",
-        "line": 1306
-      }
+      ]
     },
     {
-      "text": "        x = torch.einsum('bna,nad->bnd', ns_tok, self.nonsequential_projection)  # (B, 16, 64)",
+      "text": "        x = torch.einsum('bna,nad->bnd', ns_tok, self.ns_proj)    # (B, 16, 64)",
       "nodeIds": [
         "ns_proj"
-      ],
-      "jump": {
-        "file": "Ali-adclickprediction/behavior/mixformer.py",
-        "line": 253
-      }
+      ]
     },
     {
-      "text": "        events = self.build_joint_sequence_event_input(self.materialize_gpu_histories(batch_x))",
+      "text": "        events, mask = self.gpu_behavior_store.slice(batch_ids)   # (B, 1024, 28)",
       "nodeIds": [
         "beh_store",
         "ev_store",
@@ -767,455 +973,44 @@
       ],
       "jump": {
         "file": "Ali-adclickprediction/behavior/train.py",
-        "line": 1304
+        "line": 571
       }
     },
     {
-      "text": "        seq = self.sequence_projection(events)  # (B, 1024, 1024)",
+      "text": "        seq = self.sequence_projection(events)                    # (B, 1024, 1024)",
       "nodeIds": [
         "seq_proj"
-      ],
-      "jump": {
-        "file": "Ali-adclickprediction/behavior/mixformer.py",
-        "line": 258
-      }
+      ]
     },
     {
-      "text": "        for block in self.blocks:  # 2x MixFormerBlock (QueryMixer -> CrossAttn -> OutputFusion)",
-      "nodeIds": [
-        "mf_block",
-        "q_mixer",
-        "seq_ca",
-        "out_fuse"
-      ],
-      "jump": {
-        "file": "Ali-adclickprediction/behavior/mixformer.py",
-        "line": 200
-      }
-    },
-    {
-      "text": "            x = block(x, seq, sequence_mask)",
+      "text": "        for block in self.blocks:                                 # x 2 + grad ckpt",
       "nodeIds": [
         "mf_block"
-      ],
-      "jump": {
-        "file": "Ali-adclickprediction/behavior/mixformer.py",
-        "line": 200
-      }
+      ]
     },
     {
-      "text": "        flat = self.final_norm(x).reshape(B, 1024)",
+      "text": "            x = block(x, seq, mask)                               # (B, 16, 64)",
+      "nodeIds": [
+        "mf_block"
+      ]
+    },
+    {
+      "text": "        flat = self.final_norm(x).reshape(B, 1024)                # (B, 1024)",
       "nodeIds": [
         "final_rms"
-      ],
-      "jump": {
-        "file": "Ali-adclickprediction/behavior/mixformer.py",
-        "line": 276
-      }
+      ]
     },
     {
-      "text": "        logits = self.task_head(flat).squeeze(-1)  # 1024 -> 256 -> 128 -> 1",
+      "text": "        logits = self.task_head(flat).squeeze(-1)                 # 1024->256->128->1",
       "nodeIds": [
         "task_head"
-      ],
-      "jump": {
-        "file": "Ali-adclickprediction/behavior/mixformer.py",
-        "line": 286
-      }
+      ]
     },
     {
-      "text": "        prob = torch.sigmoid(logits)  # CTR prediction",
+      "text": "        prob = torch.sigmoid(logits)                              # CTR prediction",
       "nodeIds": [
         "sig"
       ]
     }
-  ],
-  "snippets": {
-    "ns_assembly": {
-      "title": "MixFormerCTR · Semantic Token Stack",
-      "file": "Ali-adclickprediction/behavior/train.py",
-      "line": 1288,
-      "startLine": 1288,
-      "lines": [
-        {
-          "text": "semantic_tokens = [adapter(torch.cat([sparse_embs[i] for i in idx], dim=1)) for adapter, idx in ...]",
-          "line": 1289,
-          "nodeIds": [
-            "sem_sparse"
-          ]
-        },
-        {
-          "text": "semantic_tokens.extend(adapter(dense[:, list(idx)]) for adapter, idx in ...)",
-          "line": 1297,
-          "nodeIds": [
-            "sem_dense"
-          ]
-        },
-        {
-          "text": "return self.mixformer(torch.stack(semantic_tokens, dim=1), sequence_events, batch_x['seq_len'])",
-          "line": 1306,
-          "nodeIds": [
-            "ns_tok",
-            "ns_cat"
-          ]
-        }
-      ]
-    },
-    "ns_semantic": {
-      "title": "SemanticV1Tokenizer (Sparse + Dense)",
-      "file": "Ali-adclickprediction/behavior/rankmixer.py",
-      "line": 120,
-      "startLine": 120,
-      "lines": [
-        {
-          "text": "SEMANTIC_V1_SPARSE_GROUPS = (TokenGroup('placement', ('pid',)), ..., TokenGroup('request_time', ('hour', 'weekday')))",
-          "line": 120,
-          "nodeIds": [
-            "sem_sparse",
-            "sp_emb"
-          ]
-        },
-        {
-          "text": "sp_tok = [adapter(torch.cat([sparse_embs[i] for i in idx], dim=1)) for adapter, idx in zip(self.mixformer_semantic_sparse_adapter, ...)]",
-          "line": 1289,
-          "nodeIds": [
-            "sp_adp"
-          ],
-          "jump": {
-            "file": "Ali-adclickprediction/behavior/train.py",
-            "line": 1289
-          }
-        },
-        {
-          "text": "SEMANTIC_V1_DENSE_GROUPS = (TokenGroup('candidate_price', ('price',)), ..., TokenGroup('high_interest_recency', ...))",
-          "line": 130,
-          "nodeIds": [
-            "sem_dense",
-            "dn_norm"
-          ]
-        },
-        {
-          "text": "dn_tok = [adapter(dense[:, list(idx)]) for adapter, idx in zip(self.mixformer_semantic_dense_adapter, ...)]",
-          "line": 1297,
-          "nodeIds": [
-            "dn_adp"
-          ],
-          "jump": {
-            "file": "Ali-adclickprediction/behavior/train.py",
-            "line": 1297
-          }
-        }
-      ]
-    },
-    "behavior_store": {
-      "title": "BehaviorStore & Joint Sequence Event Emb",
-      "file": "Ali-adclickprediction/behavior/train.py",
-      "line": 571,
-      "startLine": 571,
-      "lines": [
-        {
-          "text": "class BehaviorStore:",
-          "line": 571,
-          "nodeIds": [
-            "beh_store"
-          ]
-        },
-        {
-          "text": "    FILES = {'cate_id': 'cate.npy', 'brand': 'brand.npy', 'btag': 'btag.npy', 'time': 'time.npy'}",
-          "line": 572,
-          "nodeIds": [
-            "ev_store"
-          ]
-        },
-        {
-          "text": "    self.arrays = {name: np.load(store_path / filename, mmap_mode='r') for name, filename in self.FILES.items()}",
-          "line": 583,
-          "nodeIds": [
-            "ev_store"
-          ]
-        },
-        {
-          "text": "    hist_cate = self.sparse_embeddings[cate_idx](batch_x[HIST_COLS['cate_id']])",
-          "line": 1210,
-          "nodeIds": [
-            "ev_emb"
-          ],
-          "jump": {
-            "file": "Ali-adclickprediction/behavior/train.py",
-            "line": 1210
-          }
-        },
-        {
-          "text": "    context_parts = [self.btag_embedding(btag_ids), self.time_embedding(gap_bucket)]",
-          "line": 1218,
-          "nodeIds": [
-            "ev_emb"
-          ],
-          "jump": {
-            "file": "Ali-adclickprediction/behavior/train.py",
-            "line": 1218
-          }
-        },
-        {
-          "text": "    return torch.cat([hist_cate, hist_brand, *context_parts], dim=-1)  # (B, L, 28)",
-          "line": 1227,
-          "nodeIds": [
-            "ev_emb"
-          ],
-          "jump": {
-            "file": "Ali-adclickprediction/behavior/train.py",
-            "line": 1227
-          }
-        },
-        {
-          "text": "sequence = self.sequence_projection(sequence_events)  # Linear(28 -> 1024)",
-          "line": 258,
-          "nodeIds": [
-            "seq_proj"
-          ],
-          "jump": {
-            "file": "Ali-adclickprediction/behavior/mixformer.py",
-            "line": 258
-          }
-        }
-      ]
-    },
-    "mixformer_block": {
-      "title": "MixFormerBlock.forward",
-      "file": "Ali-adclickprediction/behavior/mixformer.py",
-      "line": 200,
-      "startLine": 200,
-      "lines": [
-        {
-          "text": "def forward(self, x: torch.Tensor, sequence: torch.Tensor, sequence_mask: torch.Tensor) -> torch.Tensor:",
-          "line": 200,
-          "nodeIds": [
-            "mf_block"
-          ]
-        },
-        {
-          "text": "    query = self.query_mixer(x)",
-          "line": 203,
-          "nodeIds": [
-            "q_mixer"
-          ]
-        },
-        {
-          "text": "    attended = self.cross_attention(query, sequence, sequence_mask)",
-          "line": 204,
-          "nodeIds": [
-            "seq_ca"
-          ]
-        },
-        {
-          "text": "    query = attended if self.use_sequence_cross_attention else query + (attended - query) * 0.0",
-          "line": 205,
-          "nodeIds": [
-            "seq_ca"
-          ]
-        },
-        {
-          "text": "    return self.output_fusion(query)",
-          "line": 209,
-          "nodeIds": [
-            "out_fuse"
-          ]
-        }
-      ]
-    },
-    "query_mixer": {
-      "title": "QueryMixer.forward & head_mixing",
-      "file": "Ali-adclickprediction/behavior/mixformer.py",
-      "line": 99,
-      "startLine": 68,
-      "lines": [
-        {
-          "text": "def head_mixing(x: torch.Tensor) -> torch.Tensor:",
-          "line": 68,
-          "nodeIds": [
-            "head_mix"
-          ]
-        },
-        {
-          "text": "    sub_dim = head_dim // num_heads",
-          "line": 76,
-          "nodeIds": [
-            "head_mix"
-          ]
-        },
-        {
-          "text": "    return x.reshape(batch_size, num_heads, num_heads, sub_dim).transpose(1, 2).reshape(batch_size, num_heads, head_dim)",
-          "line": 78,
-          "nodeIds": [
-            "head_mix"
-          ]
-        },
-        {
-          "text": "def forward(self, x: torch.Tensor) -> torch.Tensor:",
-          "line": 99,
-          "nodeIds": [
-            "q_mixer"
-          ]
-        },
-        {
-          "text": "    normalized = self.norm_before_mix(x)",
-          "line": 100,
-          "nodeIds": [
-            "qm_rms1"
-          ]
-        },
-        {
-          "text": "    mixed_input = head_mixing(normalized) if self.use_head_mixing else normalized",
-          "line": 101,
-          "nodeIds": [
-            "head_mix"
-          ]
-        },
-        {
-          "text": "    mixed = mixed_input + x",
-          "line": 102,
-          "nodeIds": [
-            "qm_add1"
-          ]
-        },
-        {
-          "text": "    return self.ffn(self.norm_before_ffn(mixed)) + mixed",
-          "line": 103,
-          "nodeIds": [
-            "qm_rms2",
-            "qm_swiglu",
-            "qm_add2"
-          ]
-        }
-      ]
-    },
-    "cross_attention": {
-      "title": "CrossAttention.forward",
-      "file": "Ali-adclickprediction/behavior/mixformer.py",
-      "line": 129,
-      "startLine": 129,
-      "lines": [
-        {
-          "text": "def forward(self, query: torch.Tensor, sequence: torch.Tensor, sequence_mask: torch.Tensor) -> torch.Tensor:",
-          "line": 129,
-          "nodeIds": [
-            "seq_ca"
-          ]
-        },
-        {
-          "text": "    transformed = self.sequence_ffn(self.sequence_norm(sequence)) + sequence",
-          "line": 141,
-          "nodeIds": [
-            "ca_sffn"
-          ]
-        },
-        {
-          "text": "    transformed = transformed.reshape(batch_size, sequence_length, self.num_heads, self.head_dim)",
-          "line": 142,
-          "nodeIds": [
-            "ca_sffn"
-          ]
-        },
-        {
-          "text": "    key = torch.einsum('btnd,nde->btne', transformed, self.key)",
-          "line": 145,
-          "nodeIds": [
-            "ca_kv"
-          ]
-        },
-        {
-          "text": "    value = torch.einsum('btnd,nde->btne', transformed, self.value)",
-          "line": 146,
-          "nodeIds": [
-            "ca_kv"
-          ]
-        },
-        {
-          "text": "    score = torch.einsum('bnd,btnd->bnt', query, key).float() * self.scale",
-          "line": 147,
-          "nodeIds": [
-            "ca_dot"
-          ]
-        },
-        {
-          "text": "    mask = sequence_mask.unsqueeze(1)",
-          "line": 148,
-          "nodeIds": [
-            "ca_mask"
-          ]
-        },
-        {
-          "text": "    score = score.masked_fill(~mask, torch.finfo(score.dtype).min)",
-          "line": 149,
-          "nodeIds": [
-            "ca_mask"
-          ]
-        },
-        {
-          "text": "    weight = F.softmax(score, dim=-1)",
-          "line": 150,
-          "nodeIds": [
-            "ca_sm"
-          ]
-        },
-        {
-          "text": "    weight = (weight * mask.to(weight.dtype)) / weight.sum(dim=-1, keepdim=True).clamp_min(torch.finfo(weight.dtype).eps)",
-          "line": 152,
-          "nodeIds": [
-            "ca_sm"
-          ]
-        },
-        {
-          "text": "    aggregated = torch.einsum('bnt,btnd->bnd', self.attn_dropout(weight).to(value.dtype), value)",
-          "line": 156,
-          "nodeIds": [
-            "ca_agg"
-          ]
-        },
-        {
-          "text": "    return aggregated + query",
-          "line": 157,
-          "nodeIds": [
-            "ca_add"
-          ]
-        }
-      ]
-    },
-    "output_fusion": {
-      "title": "OutputFusion.forward",
-      "file": "Ali-adclickprediction/behavior/mixformer.py",
-      "line": 168,
-      "startLine": 168,
-      "lines": [
-        {
-          "text": "def forward(self, x: torch.Tensor) -> torch.Tensor:",
-          "line": 168,
-          "nodeIds": [
-            "out_fuse"
-          ]
-        },
-        {
-          "text": "    normed = self.norm(x)",
-          "line": 169,
-          "nodeIds": [
-            "of_rms"
-          ]
-        },
-        {
-          "text": "    ffn_out = self.ffn(normed)",
-          "line": 169,
-          "nodeIds": [
-            "of_swiglu"
-          ]
-        },
-        {
-          "text": "    return ffn_out + x",
-          "line": 169,
-          "nodeIds": [
-            "of_add"
-          ]
-        }
-      ]
-    }
-  }
+  ]
 }
