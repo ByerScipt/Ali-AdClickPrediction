@@ -5,12 +5,12 @@ CTR prediction on the Alibaba display advertising dataset (Tianchi 56), with **2
 ## Models
 
 <p align="center">
-  <a href="https://byerscipt.github.io/Ali-adclickprediction/">
+  <a href="https://byerscipt.github.io/Ali-AdClickPrediction/">
     <img src="assets/architecture.svg" alt="MixFormer CTR Architecture and GPU BehaviorStore" width="460">
   </a>
   <br>
   <sub>
-    <a href="https://byerscipt.github.io/Ali-adclickprediction/"><strong>Open Interactive Diagram &amp; PyTorch Code Sync ↗</strong></a>
+    <a href="https://byerscipt.github.io/Ali-AdClickPrediction/"><strong>Open Interactive Diagram &amp; PyTorch Code Sync ↗</strong></a>
     · Click blocks to expand and jump to source lines
   </sub>
 </p>
