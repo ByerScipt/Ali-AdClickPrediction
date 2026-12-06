@@ -1145,14 +1145,14 @@
           ]
         },
         {
-          "text": "    # Event Emb = cate(8) + brand(8) + btag(4) + time_gap(8) -> dim 28",
-          "line": 961,
+          "text": "self.btag_embedding = ...; self.time_embedding = ...  # cate(8)+brand(8)+btag(4)+time(8)=28",
+          "line": 963,
           "nodeIds": [
             "ev_emb"
           ],
           "jump": {
             "file": "Ali-adclickprediction/behavior/train.py",
-            "line": 961
+            "line": 963
           }
         },
         {
@@ -1290,6 +1290,13 @@
       "startLine": 141,
       "lines": [
         {
+          "text": "def forward(self, query: torch.Tensor, sequence: torch.Tensor, sequence_mask: torch.Tensor):",
+          "line": 129,
+          "nodeIds": [
+            "seq_ca"
+          ]
+        },
+        {
           "text": "transformed = self.sequence_ffn(self.sequence_norm(sequence)) + sequence  # SwiGLU(1024->2048)",
           "line": 141,
           "nodeIds": [
@@ -1390,14 +1397,14 @@
         },
         {
           "text": "        h = self.norm(x)         # Per-head RMSNorm(64)",
-          "line": 165,
+          "line": 169,
           "nodeIds": [
             "of_rms"
           ]
         },
         {
           "text": "        ffn_out = self.ffn(h)    # PerHeadSwiGLUFFN(64 -> 128 -> 64)",
-          "line": 166,
+          "line": 169,
           "nodeIds": [
             "of_swiglu"
           ]
